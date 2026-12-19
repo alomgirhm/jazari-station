@@ -745,16 +745,75 @@
               </div>
             </div>
 
-            <div>
+            <div class="relative" id="requirement-dropdown">
               <label class="block text-xs font-mono font-bold text-slate-900 mb-2">PRODUCT OR SOFTWARE REQUIREMENT *</label>
-              <select class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-black focus:bg-white text-sm font-semibold">
-                <option value="smart-campaign">Smart Campaign (Election Campaign OS)</option>
-                <option value="school-station">School Station (School Management OS)</option>
-                <option value="business-station">Business Station (Enterprise Suite)</option>
-                <option value="custom-web-app">Custom Website Software / Web App</option>
-                <option value="saas-portal">SaaS Portal & Platform</option>
-                <option value="automation-api">Smart Automations & APIs</option>
-              </select>
+              <input type="hidden" id="requirement-input" name="requirement" value="smart-campaign">
+              <button type="button" id="requirement-trigger" aria-haspopup="listbox" aria-expanded="false" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 focus:outline-none focus:border-black focus:bg-white text-slate-900 text-sm font-semibold flex items-center justify-between transition-colors">
+                <span id="requirement-selected-label" class="truncate">Smart Campaign (Election Campaign OS)</span>
+                <i data-lucide="chevron-down" id="requirement-chevron" class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 ml-2"></i>
+              </button>
+
+              <!-- Minimalistic Custom Dropdown Card -->
+              <div id="requirement-menu" role="listbox" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl border border-slate-200 shadow-floating-card p-1.5 z-40 space-y-0.5">
+                <button type="button" data-value="smart-campaign" data-label="Smart Campaign (Election Campaign OS)" class="requirement-option w-full px-3.5 py-2.5 rounded-xl text-left flex items-center justify-between gap-3 bg-lime/25 text-black transition-colors">
+                  <div>
+                    <div class="text-sm font-bold text-slate-900">Smart Campaign</div>
+                    <div class="text-[11px] font-mono text-slate-500">Election Campaign OS</div>
+                  </div>
+                  <span class="requirement-check w-5 h-5 rounded-md bg-lime text-black flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                </button>
+
+                <button type="button" data-value="school-station" data-label="School Station (School Management OS)" class="requirement-option w-full px-3.5 py-2.5 rounded-xl text-left flex items-center justify-between gap-3 hover:bg-slate-50 text-slate-700 transition-colors">
+                  <div>
+                    <div class="text-sm font-bold text-slate-900">School Station</div>
+                    <div class="text-[11px] font-mono text-slate-500">School Management OS</div>
+                  </div>
+                  <span class="requirement-check hidden w-5 h-5 rounded-md bg-lime text-black items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                </button>
+
+                <button type="button" data-value="business-station" data-label="Business Station (Enterprise Suite)" class="requirement-option w-full px-3.5 py-2.5 rounded-xl text-left flex items-center justify-between gap-3 hover:bg-slate-50 text-slate-700 transition-colors">
+                  <div>
+                    <div class="text-sm font-bold text-slate-900">Business Station</div>
+                    <div class="text-[11px] font-mono text-slate-500">Enterprise Suite</div>
+                  </div>
+                  <span class="requirement-check hidden w-5 h-5 rounded-md bg-lime text-black items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                </button>
+
+                <div class="my-1 border-t border-slate-100"></div>
+
+                <button type="button" data-value="custom-web-app" data-label="Custom Website Software / Web App" class="requirement-option w-full px-3.5 py-2.5 rounded-xl text-left flex items-center justify-between gap-3 hover:bg-slate-50 text-slate-700 transition-colors">
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900">Custom Website Software / Web App</div>
+                  </div>
+                  <span class="requirement-check hidden w-5 h-5 rounded-md bg-lime text-black items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                </button>
+
+                <button type="button" data-value="saas-portal" data-label="SaaS Portal & Platform" class="requirement-option w-full px-3.5 py-2.5 rounded-xl text-left flex items-center justify-between gap-3 hover:bg-slate-50 text-slate-700 transition-colors">
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900">SaaS Portal &amp; Platform</div>
+                  </div>
+                  <span class="requirement-check hidden w-5 h-5 rounded-md bg-lime text-black items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                </button>
+
+                <button type="button" data-value="automation-api" data-label="Smart Automations & APIs" class="requirement-option w-full px-3.5 py-2.5 rounded-xl text-left flex items-center justify-between gap-3 hover:bg-slate-50 text-slate-700 transition-colors">
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900">Smart Automations &amp; APIs</div>
+                  </div>
+                  <span class="requirement-check hidden w-5 h-5 rounded-md bg-lime text-black items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                </button>
+              </div>
             </div>
 
             <div>
@@ -825,12 +884,76 @@
       });
     }
 
+    // Minimalistic Requirement Dropdown
+    const reqDropdown = document.getElementById('requirement-dropdown');
+    const reqTrigger = document.getElementById('requirement-trigger');
+    const reqMenu = document.getElementById('requirement-menu');
+    const reqChevron = document.getElementById('requirement-chevron');
+    const reqInput = document.getElementById('requirement-input');
+    const reqSelectedLabel = document.getElementById('requirement-selected-label');
+    const reqOptions = document.querySelectorAll('.requirement-option');
+
+    function setRequirementOption(value) {
+      reqOptions.forEach(opt => {
+        const isMatch = opt.getAttribute('data-value') === value;
+        const check = opt.querySelector('.requirement-check');
+        if (isMatch) {
+          reqInput.value = value;
+          reqSelectedLabel.textContent = opt.getAttribute('data-label');
+          opt.classList.add('bg-lime/25', 'text-black');
+          opt.classList.remove('hover:bg-slate-50', 'text-slate-700');
+          if (check) {
+            check.classList.remove('hidden');
+            check.classList.add('flex');
+          }
+        } else {
+          opt.classList.remove('bg-lime/25', 'text-black');
+          opt.classList.add('hover:bg-slate-50', 'text-slate-700');
+          if (check) {
+            check.classList.add('hidden');
+            check.classList.remove('flex');
+          }
+        }
+      });
+    }
+
+    function toggleRequirementMenu(open) {
+      const shouldOpen = typeof open === 'boolean' ? open : reqMenu.classList.contains('hidden');
+      reqMenu.classList.toggle('hidden', !shouldOpen);
+      reqTrigger.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      reqTrigger.classList.toggle('border-black', shouldOpen);
+      reqTrigger.classList.toggle('bg-white', shouldOpen);
+      reqChevron.classList.toggle('rotate-180', shouldOpen);
+    }
+
+    if (reqTrigger && reqMenu) {
+      reqTrigger.addEventListener('click', () => toggleRequirementMenu());
+
+      reqOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          setRequirementOption(opt.getAttribute('data-value'));
+          toggleRequirementMenu(false);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (reqDropdown && !reqDropdown.contains(e.target)) {
+          toggleRequirementMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') toggleRequirementMenu(false);
+      });
+    }
+
     // Contact Form Handler
     function handleFormSubmit(e) {
       e.preventDefault();
       const successBox = document.getElementById('form-success');
       successBox.classList.remove('hidden');
       e.target.reset();
+      setRequirementOption('smart-campaign');
       setTimeout(() => {
         successBox.classList.add('hidden');
       }, 5000);
