@@ -54,19 +54,20 @@
       background-color: #FFFFFF;
       background-size: 32px 32px;
       background-image: 
-        linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+        linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
     }
 
-    /* Soft ambient aura in top right corner using Neon Lime Green */
+    /* Clean, crisp ambient lime aura in top right corner */
     .hero-radial-glow {
       position: absolute;
-      top: -160px;
-      right: -160px;
-      width: 780px;
-      height: 780px;
-      background: radial-gradient(circle, rgba(204, 255, 0, 0.35) 0%, rgba(204, 255, 0, 0.12) 45%, rgba(255, 255, 255, 0) 70%);
-      pointer-events-none;
+      top: -140px;
+      right: -140px;
+      width: 720px;
+      height: 720px;
+      background: radial-gradient(circle, rgba(163, 255, 0, 0.20) 0%, rgba(185, 255, 60, 0.09) 42%, rgba(255, 255, 255, 0) 72%);
+      filter: blur(24px);
+      pointer-events: none;
       z-index: 0;
     }
 
@@ -227,7 +228,7 @@
                 </div>
                 <div class="flex">
                   <span class="w-7 text-slate-300 select-none">3</span>
-                  <span class="pl-4">mission: <span class="bg-lime/50 text-black px-1.5 py-0.5 rounded font-black">"Make it smart"</span>,</span>
+                  <span class="pl-4">mission: <span class="bg-lime text-black px-1.5 py-0.5 rounded font-black">"Make it smart"</span>,</span>
                 </div>
                 <div class="flex">
                   <span class="w-7 text-slate-300 select-none">4</span>
