@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jazari Station — Modern Website Software | Make it smart</title>
+  <meta name="description" content="Jazari Station builds modern website software, custom web applications, and automated digital platforms. Make it smart.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lime: {
+              DEFAULT: '#CCFF00', // Pure Electric Lime / Neon Lime / Chartreuse
+              hover: '#B8E600',
+              glow: 'rgba(204, 255, 0, 0.55)',
+              light: '#F4FFBF',
+            },
+            obsidian: {
+              DEFAULT: '#080B10',
+              surface: '#0F172A',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'neon-lime-btn': '0 10px 25px -4px rgba(204, 255, 0, 0.7), 0 4px 6px -2px rgba(204, 255, 0, 0.4)',
+            'neon-lime-btn-sm': '0 6px 18px -2px rgba(204, 255, 0, 0.65)',
+            'floating-card': '0 20px 45px -10px rgba(15, 23, 42, 0.12), 0 0 1px 1px rgba(0, 0, 0, 0.06)',
+            'subtle-card': '0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 0 1px 1px rgba(0, 0, 0, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Architectural clean grid pattern on crisp white */
+    .hero-grid {
+      background-color: #FFFFFF;
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+    }
+
+    /* Soft ambient aura in top right corner using Neon Lime Green */
+    .hero-radial-glow {
+      position: absolute;
+      top: -160px;
+      right: -160px;
+      width: 780px;
+      height: 780px;
+      background: radial-gradient(circle, rgba(204, 255, 0, 0.35) 0%, rgba(204, 255, 0, 0.12) 45%, rgba(255, 255, 255, 0) 70%);
+      pointer-events-none;
+      z-index: 0;
+    }
+
+    /* Smooth Floating Animation for Cards */
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-1 { animation: subtleFloat 5s ease-in-out infinite; }
+    .animate-float-2 { animation: subtleFloat 6s ease-in-out infinite 1s; }
+    .animate-float-3 { animation: subtleFloat 5.5s ease-in-out infinite 2s; }
+  </style>
+</head>
+<body class="bg-[#FFFFFF] text-slate-900 font-sans antialiased selection:bg-lime selection:text-black min-h-screen relative overflow-x-hidden">
+
+  <!-- ========================================================================= -->
+  <!-- NAVIGATION BAR                                                            -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-50 bg-black border-b border-white/10 transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo (Left): Jazari Station with WEB badge -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="Jazari_header_logo.png" alt="Jazari Station" class="h-11 w-11 object-contain shrink-0 group-hover:scale-105 transition-transform">
+        <div class="flex items-center gap-2">
+          <span class="font-heading font-black text-2xl tracking-tight text-white group-hover:text-lime transition-colors">jazari</span>
+          <span class="font-heading font-black text-2xl tracking-tight text-white group-hover:text-lime transition-colors">station</span>
+          <span class="font-mono text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-lime text-black tracking-wider shadow-xs">WEB</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-300">
+        <a href="#hero" class="text-white font-bold hover:text-lime transition-colors">Home</a>
+        <a href="#what-we-offer" class="hover:text-lime transition-colors">Capabilities</a>
+        <a href="#platforms" class="hover:text-lime transition-colors font-bold text-white flex items-center gap-1.5">
+          <span>Products</span>
+          <span class="w-2 h-2 rounded-full bg-lime"></span>
+        </a>
+        <a href="#heritage" class="hover:text-lime transition-colors">Heritage</a>
+        <a href="#contact" class="hover:text-lime transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right CTA Button -->
+      <div class="flex items-center gap-4">
+        <a href="#contact" class="inline-flex items-center justify-center px-6 py-2.5 rounded-lg bg-lime text-black font-heading font-extrabold text-sm hover:bg-lime-hover shadow-neon-lime-btn-sm transition-all duration-200 active:scale-95">
+          Talk to Our Team
+        </a>
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-white hover:text-lime" aria-label="Toggle navigation menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-black border-b border-white/10 px-6 py-5 space-y-3">
+      <a href="#hero" class="block font-bold text-white hover:text-lime py-1">Home</a>
+      <a href="#what-we-offer" class="block text-slate-300 hover:text-lime py-1 font-semibold">Capabilities</a>
+      <a href="#platforms" class="block text-slate-300 hover:text-lime py-1 font-semibold">Products</a>
+      <a href="#heritage" class="block text-slate-300 hover:text-lime py-1 font-semibold">Heritage</a>
+      <a href="#contact" class="block text-slate-300 hover:text-lime py-1 font-semibold">Contact</a>
+      <a href="#contact" class="block w-full text-center py-2.5 rounded-lg bg-lime text-black font-extrabold shadow-md">Talk to Our Team</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- HERO SECTION                                                              -->
+  <!-- ========================================================================= -->
+  <section id="hero" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden hero-grid">
+    <!-- Ambient top-right Neon Lime aura glow -->
+    <div class="hero-radial-glow"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- LEFT COLUMN: Content & Typography -->
+        <div class="lg:col-span-6 space-y-6 text-left">
+          
+          <!-- Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-mono font-bold text-slate-900 shadow-xs">
+            <span class="w-2.5 h-2.5 rounded-xs bg-lime border border-black/20 shadow-xs"></span>
+            <span class="tracking-wider uppercase">TRUSTED SOFTWARE CRAFT // 1206 AD LEGACY</span>
+          </div>
+
+          <!-- Main Bold Headline -->
+          <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-[3.75rem] text-slate-900 leading-[1.08] tracking-tight">
+            Modern <br />
+            Website <br />
+            Software to <br />
+            <!-- Tagline in Pure Neon Lime Green Highlight Badge -->
+            <span class="inline-block mt-2 px-4 py-1.5 bg-lime text-black rounded-2xl shadow-[0_8px_30px_rgba(204,255,0,0.6)] border-2 border-black/10 font-black">
+              Make it smart.
+            </span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl font-normal">
+            We build custom website software, intelligent web applications, and automated digital systems to help your business grow faster and work smarter.
+          </p>
+
+          <!-- CTA Button -->
+          <div class="pt-2">
+            <a href="#contact" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-lime text-black font-heading font-black text-base hover:bg-lime-hover shadow-neon-lime-btn border-2 border-black/10 transition-all duration-200 active:scale-95 group">
+              <span>Talk To Our Team</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1.5 transition-transform"></i>
+            </a>
+          </div>
+
+          <!-- Trust Badges Checkmarks -->
+          <div class="pt-6 border-t border-slate-200 flex flex-wrap items-center gap-6 text-xs sm:text-sm font-bold text-slate-700">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-md bg-lime text-black flex items-center justify-center font-black text-xs shadow-xs border border-black/10">✓</span>
+              <span>Secure & scalable</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-md bg-lime text-black flex items-center justify-center font-black text-xs shadow-xs border border-black/10">✓</span>
+              <span>Global delivery</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-md bg-lime text-black flex items-center justify-center font-black text-xs shadow-xs border border-black/10">✓</span>
+              <span>Automated & smart</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Code Editor Mockup + Floating Metric Cards -->
+        <div class="lg:col-span-6 relative flex items-center justify-center">
+          
+          <div class="relative w-full max-w-lg lg:max-w-none">
+            
+            <!-- Code Editor Window -->
+            <div class="bg-white rounded-2xl shadow-floating-card border border-slate-200 overflow-hidden relative">
+              
+              <!-- Window Title Bar -->
+              <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center gap-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-lime border border-black/20"></span>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs font-mono font-bold text-slate-800 ml-2">
+                  <i data-lucide="file-code" class="w-4 h-4 text-slate-900"></i>
+                  <span>jazari.js</span>
+                </div>
+              </div>
+
+              <!-- Code Content with syntax highlighting -->
+              <div class="p-6 font-mono text-xs sm:text-[13px] leading-relaxed text-slate-800 select-none overflow-x-auto">
+                <div class="flex">
+                  <span class="w-7 text-slate-300 select-none">1</span>
+                  <span class="text-slate-400 italic">// software that works for you</span>
+                </div>
+                <div class="flex">
+                  <span class="w-7 text-slate-300 select-none">2</span>
+                  <span><span class="text-purple-600 font-bold">const</span> <span class="text-blue-600 font-bold">jazariStation</span> = <span class="text-purple-600 font-bold">new</span> <span class="text-amber-600 font-bold">Partner</span>({</span>
+                </div>
+                <div class="flex">
+                  <span class="w-7 text-slate-300 select-none">3</span>
+                  <span class="pl-4">mission: <span class="bg-lime/50 text-black px-1.5 py-0.5 rounded font-black">"Make it smart"</span>,</span>
+                </div>
+                <div class="flex">
+                  <span class="w-7 text-slate-300 select-none">4</span>
+                  <span class="pl-4">stack: [<span class="text-slate-900 font-bold">"web"</span>, <span class="text-slate-900 font-bold">"saas"</span>, <span class="text-slate-900 font-bold">"cloud"</span>, <span class="text-slate-900 font-bold">"AI"</span>],</span>
+                </div>
+                <div class="flex">
+                  <span class="w-7 text-slate-300 select-none">5</span>
+                  <span class="pl-4">legacy: <span class="text-slate-900 font-bold">"1206 AD"</span></span>
+                </div>
+                <div class="flex">
+                  <span class="w-7 text-slate-300 select-none">6</span>
+                  <span>});</span>
+                </div>
+                <div class="flex">
+                  <span class="w-7 text-slate-300 select-none">7</span>
+                  <span>&nbsp;</span>
+                </div>
+                <div class="flex">
+                  <span class="w-7 text-slate-300 select-none">8</span>
+                  <span><span class="text-purple-600 font-bold">await</span> <span class="text-blue-600 font-bold">jazariStation</span>.<span class="text-amber-600 font-bold">build</span>(yourIdeas);</span>
+                </div>
+                <div class="flex">
+                  <span class="w-7 text-slate-300 select-none">9</span>
+                  <span class="text-black font-semibold italic">// &rarr; delivered on time, engineered smart</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- FLOATING CARD 1: 99.9% Uptime -->
+            <div class="absolute -top-6 -right-4 sm:-right-6 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 flex items-center gap-3 animate-float-1 z-20">
+              <div class="w-10 h-10 rounded-xl bg-lime text-black flex items-center justify-center border border-black/10 shadow-xs">
+                <i data-lucide="shield-check" class="w-5 h-5 text-black"></i>
+              </div>
+              <div class="text-left">
+                <div class="text-xs font-black text-slate-900">99.9%</div>
+                <div class="text-[10px] font-mono text-slate-500 uppercase font-bold">Uptime SLA</div>
+                <span class="inline-block px-1.5 py-0.5 rounded text-[8px] font-mono font-black bg-black text-lime uppercase mt-0.5">JAVASCRIPT</span>
+              </div>
+            </div>
+
+            <!-- FLOATING CARD 2: 300+ Projects -->
+            <div class="absolute -bottom-6 -left-4 sm:-left-6 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 flex items-center gap-3 animate-float-2 z-20">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center font-bold">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              </div>
+              <div class="text-left">
+                <div class="text-xs font-black text-slate-900">300+</div>
+                <div class="text-[10px] font-mono text-slate-500 uppercase font-bold">Projects delivered</div>
+              </div>
+            </div>
+
+            <!-- FLOATING CARD 3: 24 Smart Experts -->
+            <div class="absolute top-1/2 -right-2 sm:-right-8 -translate-y-1/2 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 flex items-center gap-3 animate-float-3 z-20">
+              <div class="w-10 h-10 rounded-xl bg-lime text-black flex items-center justify-center border border-black/10 shadow-xs font-bold">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <div class="text-left">
+                <div class="text-xs font-black text-slate-900">24</div>
+                <div class="text-[10px] font-mono text-slate-500 uppercase font-bold">In-house experts</div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- WHAT WE OFFER: END-TO-END SOFTWARE DEVELOPMENT (IMAGES 3, 4, 5, 6)        -->
+  <!-- ========================================================================= -->
+  <section id="what-we-offer" class="py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-mono font-bold text-slate-900 uppercase mb-4">
+          <span class="w-2 h-2 rounded-xs bg-lime"></span>
+          WHAT WE OFFER
+        </div>
+        <h2 class="font-heading font-black text-3xl sm:text-5xl text-slate-900 tracking-tight">
+          End-to-End Software Development
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg">
+          We provide end-to-end software development and business automation solutions tailored to your needs.
+        </p>
+      </div>
+
+      <!-- Services Grid (Comprehensive matching reference images) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        
+        <!-- 1. Custom Software Development -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="code" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">Custom Software Development</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Build applications designed specifically for your unique business requirements.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 2. Web Application Development -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="layout" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">Web Application Development</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Develop interactive, responsive, and scalable web applications.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 3. Mobile App Development -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="smartphone" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">Mobile App Development (iOS & Android)</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Native and cross-platform apps for smartphones, tablets, and wearables.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 4. SaaS Development -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="cloud" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">SaaS Development</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Cloud-based software solutions for recurring subscription services.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 5. API Development & Integration -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="plug" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">API Development & Integration</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Connect systems securely and efficiently through robust APIs.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 6. Accounting & Inventory Systems -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="calculator" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">Accounting & Inventory Systems</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Automate financial and stock management to reduce errors.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 7. HR & Payroll Systems -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">HR & Payroll Systems</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Simplify employee management, attendance, and payroll processing.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 8. CRM Development -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="contact" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">CRM Development</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Track, manage, and nurture customer relationships with ease.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 9. ERP Development -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="network" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">ERP Development</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Centralize and optimize all departments under one integrated system.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 10. Online Store Development -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">Online Store Development</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Fully customized e-commerce stores for smooth customer experiences.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 11. AI & Machine Learning Solutions -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="cpu" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">AI & Machine Learning Solutions</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Intelligent systems that analyze data and provide actionable insights.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- 12. Cloud Deployment & DevOps -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-black text-lime flex items-center justify-center mb-6 group-hover:bg-lime group-hover:text-black transition-colors shadow-xs">
+            <i data-lucide="server" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-3">Cloud Deployment & CI/CD</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+            Move applications to secure, scalable cloud platforms with automated delivery.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-900 group-hover:underline">
+            <span>Learn more</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- PLATFORMS BUILT BY JAZARI STATION (MATCHING REFERENCE IMAGE 7)            -->
+  <!-- Platforms: 1. Smart Campaign, 2. School Station, 3. Business Station      -->
+  <!-- ========================================================================= -->
+  <section id="platforms" class="py-24 bg-[#FAFCFA] border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-mono font-bold text-slate-900 uppercase mb-4 shadow-xs">
+          <span class="w-2 h-2 rounded-xs bg-lime"></span>
+          OUR PRODUCTS
+        </div>
+        <h2 class="font-heading font-black text-3xl sm:text-5xl text-slate-900 tracking-tight">
+          Platforms Built by Jazari Station
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg">
+          Production-grade platforms solving real operational challenges.
+        </p>
+      </div>
+
+      <!-- 3 Primary Platforms Requested by User -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Platform 1: Smart Campaign (for election campaigns) -->
+        <div class="p-8 sm:p-9 rounded-3xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-black text-lime flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs">
+                <i data-lucide="megaphone" class="w-7 h-7"></i>
+              </div>
+              <span class="font-mono text-xs font-extrabold uppercase px-3 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                Platform
+              </span>
+            </div>
+
+            <h3 class="font-heading font-black text-2xl text-slate-900 mb-2">Smart Campaign</h3>
+            <div class="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider mb-4">
+              Election & Political Campaign OS
+            </div>
+
+            <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+              An intelligent, comprehensive platform that digitizes the entire election and political lifecycle—from campaign strategy, volunteer field coordination, and voter outreach to real-time constituency analytics and automated citizen engagement.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-slate-100">
+            <a href="#contact" class="inline-flex items-center gap-2 text-sm font-heading font-extrabold text-black group-hover:underline">
+              <span>Explore product</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-900 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Platform 2: School Station (education & school management) -->
+        <div class="p-8 sm:p-9 rounded-3xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-black text-lime flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs">
+                <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+              </div>
+              <span class="font-mono text-xs font-extrabold uppercase px-3 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                Platform
+              </span>
+            </div>
+
+            <h3 class="font-heading font-black text-2xl text-slate-900 mb-2">School Station</h3>
+            <div class="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider mb-4">
+              Integrated School & Education OS
+            </div>
+
+            <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+              A unified smart school management operating system. Automates student admissions, digital attendance, examination grading, fee collection, staff payroll, and real-time parent-teacher portals in one centralized, high-security dashboard.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-slate-100">
+            <a href="#contact" class="inline-flex items-center gap-2 text-sm font-heading font-extrabold text-black group-hover:underline">
+              <span>Explore product</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-900 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Platform 3: Business Station (business software suite) -->
+        <div class="p-8 sm:p-9 rounded-3xl bg-white border border-slate-200 hover:border-black hover:shadow-floating-card transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-black text-lime flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs">
+                <i data-lucide="briefcase" class="w-7 h-7"></i>
+              </div>
+              <span class="font-mono text-xs font-extrabold uppercase px-3 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                Platform
+              </span>
+            </div>
+
+            <h3 class="font-heading font-black text-2xl text-slate-900 mb-2">Business Station</h3>
+            <div class="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider mb-4">
+              Smart Enterprise & Operations Suite
+            </div>
+
+            <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+              An all-in-one business software system engineered to streamline daily commercial operations—centralizing automated invoicing, client CRM pipelines, inventory stock control, team task tracking, and executive financial reporting.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-slate-100">
+            <a href="#contact" class="inline-flex items-center gap-2 text-sm font-heading font-extrabold text-black group-hover:underline">
+              <span>Explore product</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-900 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- THE HERITAGE: ISMAIL AL-JAZARI                                            -->
+  <!-- ========================================================================= -->
+  <section id="heritage" class="py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-lime/40 border border-black/10 text-xs font-mono font-bold text-black uppercase">
+            Engineering Philosophy
+          </div>
+          <h2 class="font-heading font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">
+            Built on Programmable Logic &amp; AI Precision
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed">
+            In 1206 AD, polymath <strong class="text-slate-900">Ismail al-Jazari</strong> pioneered the earliest concepts of programmable automation and state-driven logic—laying foundational ideas that still echo in modern computer science.
+          </p>
+          <p class="text-slate-600 text-base leading-relaxed">
+            <strong class="text-black">Jazari Station</strong> channels that algorithmic DNA into cloud-native website software, full-stack web applications, and AI-powered systems. Every line of code we ship is architected for low latency, clean scalability, and autonomous intelligence.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-white border-2 border-black shadow-xs text-sm font-mono text-slate-900 italic">
+            "Make it smart — great software isn't about writing more code; it's about engineering intelligent systems that automate and scale."
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="w-full max-w-md p-8 bg-black rounded-3xl border-2 border-black shadow-floating-card text-center text-white">
+            <img src="Jazari_header_logo.png" alt="Jazari Station Emblem" class="w-32 h-32 mx-auto mb-6 object-contain">
+            <h3 class="font-heading font-black text-2xl text-white">JAZARI STATION</h3>
+            <p class="text-xs font-mono text-black font-extrabold uppercase tracking-widest mt-1 bg-lime px-2 py-0.5 rounded inline-block">Make it smart</p>
+
+            <div class="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/15 text-left font-mono text-xs">
+              <div>
+                <div class="text-slate-400 font-bold">LEGACY</div>
+                <div class="font-black text-white">1206 AD</div>
+              </div>
+              <div>
+                <div class="text-slate-400 font-bold">FOCUS</div>
+                <div class="font-black text-lime">WEB &amp; AI</div>
+              </div>
+              <div>
+                <div class="text-slate-400 font-bold">TAGLINE</div>
+                <div class="font-black text-white">SMART</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- CONTACT & CONSULTATION ("TALK TO OUR TEAM")                               -->
+  <!-- ========================================================================= -->
+  <section id="contact" class="py-24 bg-[#FAFCFA] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-lime/40 border border-black/10 text-xs font-mono font-bold text-black uppercase">
+            Let's Collaborate
+          </div>
+          <h2 class="font-heading font-black text-3xl sm:text-5xl text-slate-900 tracking-tight">
+            Ready to Make It Smart?
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed">
+            Tell us about your website software or platform requirements. Whether you're interested in Smart Campaign, School Station, Business Station, or a custom web build, our software team is ready.
+          </p>
+
+          <div class="space-y-4 pt-4">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-black text-lime flex items-center justify-center shadow-xs">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-slate-400 font-bold">DIRECT EMAIL</div>
+                <div class="font-black text-slate-900">hello@jazaristation.com</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-black text-lime flex items-center justify-center shadow-xs">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-slate-400 font-bold">HEADQUARTERS</div>
+                <div class="font-black text-slate-900">Jazari Station Engineering Lab</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-black text-lime flex items-center justify-center shadow-xs">
+                <i data-lucide="tag" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-slate-400 font-bold">TAGLINE</div>
+                <div class="font-black text-black bg-lime px-2 py-0.5 rounded text-sm">Make it smart</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contact-form" onsubmit="handleFormSubmit(event)" class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-floating-card space-y-5">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-mono font-bold text-slate-900 mb-2">YOUR NAME *</label>
+                <input type="text" required placeholder="Alex Rivera" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-black focus:bg-white text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-mono font-bold text-slate-900 mb-2">EMAIL ADDRESS *</label>
+                <input type="email" required placeholder="alex@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-black focus:bg-white text-sm">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono font-bold text-slate-900 mb-2">PRODUCT OR SOFTWARE REQUIREMENT *</label>
+              <select class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-black focus:bg-white text-sm font-semibold">
+                <option value="smart-campaign">Smart Campaign (Election Campaign OS)</option>
+                <option value="school-station">School Station (School Management OS)</option>
+                <option value="business-station">Business Station (Enterprise Suite)</option>
+                <option value="custom-web-app">Custom Website Software / Web App</option>
+                <option value="saas-portal">SaaS Portal & Platform</option>
+                <option value="automation-api">Smart Automations & APIs</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono font-bold text-slate-900 mb-2">PROJECT OBJECTIVES & TIMELINE *</label>
+              <textarea rows="4" required placeholder="Describe your software vision, goals, and any specific requirements..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-black focus:bg-white text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl bg-lime text-black font-heading font-black text-base hover:bg-lime-hover shadow-neon-lime-btn border border-black/10 transition-all duration-200 active:scale-95 flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send Message to Team</span>
+            </button>
+
+            <!-- Success Notice -->
+            <div id="form-success" class="hidden p-4 rounded-xl bg-lime text-black text-sm font-mono text-center font-black border border-black/10 shadow-xs">
+              ✓ Message received! A Jazari Station software engineer will contact you shortly.
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- FOOTER                                                                    -->
+  <!-- ========================================================================= -->
+  <footer class="py-12 bg-black border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <img src="Jazari_header_logo.png" alt="Jazari Station" class="h-10 w-10 object-contain shrink-0">
+        <span class="font-heading font-black text-white text-base">
+          jazari <span class="bg-lime px-1.5 py-0.5 rounded text-black text-xs font-mono">station</span>
+        </span>
+        <span class="text-xs font-mono text-slate-400">| Make it smart</span>
+      </div>
+
+      <div class="text-xs font-mono text-slate-400">
+        &copy; 2026 Jazari Station. All rights reserved.
+      </div>
+
+      <div class="flex items-center gap-6 text-slate-300 text-sm font-bold">
+        <a href="#hero" class="hover:text-lime transition-colors">Home</a>
+        <a href="#what-we-offer" class="hover:text-lime transition-colors">Capabilities</a>
+        <a href="#platforms" class="hover:text-lime transition-colors">Products</a>
+        <a href="#heritage" class="hover:text-lime transition-colors">Heritage</a>
+        <a href="#contact" class="hover:text-lime transition-colors">Contact</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- CLIENT SCRIPTS & AUTO-INCREMENT COUNTER SCRIPT                            -->
+  <!-- ========================================================================= -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Contact Form Handler
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const successBox = document.getElementById('form-success');
+      successBox.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        successBox.classList.add('hidden');
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

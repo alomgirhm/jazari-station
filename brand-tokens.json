@@ -1,0 +1,38 @@
+{
+  "name": "Jazari Station Design Tokens",
+  "version": "1.0.0",
+  "tagline": "Make it smart",
+  "colors": {
+    "primary": {
+      "lime": "#CCFF00",
+      "lime-hover": "#B8E600",
+      "lime-light": "#E5FF66",
+      "lime-glow": "rgba(204, 255, 0, 0.4)"
+    },
+    "background": {
+      "obsidian": "#080B10",
+      "surface": "#0E131A",
+      "card": "#141C24",
+      "card-hover": "#1A2530"
+    },
+    "accent": {
+      "violet": "#7C3AED",
+      "violet-glow": "rgba(124, 58, 237, 0.25)",
+      "cyan": "#00F5D4"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#94A3B8",
+      "muted": "#64748B"
+    },
+    "border": {
+      "default": "rgba(255, 255, 255, 0.08)",
+      "highlight": "rgba(204, 255, 0, 0.3)"
+    }
+  },
+  "fonts": {
+    "heading": "'Space Grotesk', sans-serif",
+    "body": "'Inter', sans-serif",
+    "mono": "'JetBrains Mono', monospace"
+  }
+}

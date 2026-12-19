@@ -1,0 +1,20 @@
+{
+  "name": "jazari-station",
+  "version": "1.0.0",
+  "description": "Jazari Station - Website Software. Make it smart.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "serve": "node server.js"
+  },
+  "keywords": [
+    "jazari-station",
+    "website-software",
+    "electric-lime",
+    "chartreuse",
+    "make-it-smart"
+  ],
+  "author": "Jazari Station",
+  "license": "ISC"
+}
