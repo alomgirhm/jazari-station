@@ -4,10 +4,10 @@
   "tagline": "Make it smart",
   "colors": {
     "primary": {
-      "lime": "#CCFF00",
-      "lime-hover": "#B8E600",
-      "lime-light": "#E5FF66",
-      "lime-glow": "rgba(204, 255, 0, 0.4)"
+      "lime": "#B8FC08",
+      "lime-hover": "#A4E400",
+      "lime-light": "#F1FFCC",
+      "lime-glow": "rgba(184, 252, 8, 0.55)"
     },
     "background": {
       "obsidian": "#080B10",
