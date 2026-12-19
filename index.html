@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -86,15 +86,15 @@
   <!-- NAVIGATION BAR                                                            -->
   <!-- ========================================================================= -->
   <header class="sticky top-0 z-50 bg-black border-b border-white/10 transition-all duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
       
       <!-- Brand Logo (Left): Jazari Station with WEB badge -->
-      <a href="#" class="flex items-center gap-3 group">
-        <img src="Jazari_header_logo.png" alt="Jazari Station" class="h-11 w-11 object-contain shrink-0 group-hover:scale-105 transition-transform">
-        <div class="flex items-center gap-2">
-          <span class="font-heading font-black text-2xl tracking-tight text-white group-hover:text-lime transition-colors">jazari</span>
-          <span class="font-heading font-black text-2xl tracking-tight text-white group-hover:text-lime transition-colors">station</span>
-          <span class="font-mono text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-lime text-black tracking-wider shadow-xs">WEB</span>
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <img src="Jazari_header_logo.png" alt="Jazari Station" class="h-9 w-9 sm:h-11 sm:w-11 object-contain shrink-0 group-hover:scale-105 transition-transform">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span class="font-heading font-black text-xl sm:text-2xl tracking-tight text-white group-hover:text-lime transition-colors">jazari</span>
+          <span class="font-heading font-black text-xl sm:text-2xl tracking-tight text-white group-hover:text-lime transition-colors">station</span>
+          <span class="font-mono text-[9px] sm:text-[10px] font-black uppercase px-1.5 sm:px-2 py-0.5 rounded-md bg-lime text-black tracking-wider shadow-xs">WEB</span>
         </div>
       </a>
 
@@ -111,11 +111,11 @@
       </nav>
 
       <!-- Right CTA Button -->
-      <div class="flex items-center gap-4">
-        <a href="#contact" class="inline-flex items-center justify-center px-6 py-2.5 rounded-lg bg-lime text-black font-heading font-extrabold text-sm hover:bg-lime-hover shadow-neon-lime-btn-sm transition-all duration-200 active:scale-95">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-lg bg-lime text-black font-heading font-extrabold text-sm hover:bg-lime-hover shadow-neon-lime-btn-sm transition-all duration-200 active:scale-95">
           Talk to Our Team
         </a>
-        <button id="mobile-menu-btn" class="lg:hidden p-2 text-white hover:text-lime" aria-label="Toggle navigation menu">
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-white hover:text-lime hover:bg-white/10 transition-colors" aria-label="Toggle navigation menu">
           <i data-lucide="menu" class="w-6 h-6"></i>
         </button>
       </div>
@@ -147,18 +147,18 @@
         <div class="lg:col-span-6 space-y-6 text-left">
           
           <!-- Pill Badge -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-mono font-bold text-slate-900 shadow-xs">
-            <span class="w-2.5 h-2.5 rounded-xs bg-lime border border-black/20 shadow-xs"></span>
+          <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-md bg-white border border-slate-200 text-[11px] sm:text-xs font-mono font-bold text-slate-900 shadow-xs">
+            <span class="w-2.5 h-2.5 rounded-xs bg-lime border border-black/20 shadow-xs shrink-0"></span>
             <span class="tracking-wider uppercase">TRUSTED SOFTWARE CRAFT // 1206 AD LEGACY</span>
           </div>
 
           <!-- Main Bold Headline -->
-          <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-[3.75rem] text-slate-900 leading-[1.08] tracking-tight">
+          <h1 class="font-heading font-black text-[2.35rem] sm:text-5xl lg:text-[3.75rem] text-slate-900 leading-[1.08] tracking-tight">
             Modern <br />
             Website <br />
             Software to <br />
             <!-- Tagline in Pure Neon Lime Green Highlight Badge -->
-            <span class="inline-block mt-2 px-4 py-1.5 bg-lime text-black rounded-2xl shadow-[0_8px_30px_rgba(204,255,0,0.6)] border-2 border-black/10 font-black">
+            <span class="inline-block mt-2 px-3.5 sm:px-4 py-1 sm:py-1.5 bg-lime text-black rounded-2xl shadow-[0_8px_30px_rgba(204,255,0,0.6)] border-2 border-black/10 font-black">
               Make it smart.
             </span>
           </h1>
@@ -170,14 +170,14 @@
 
           <!-- CTA Button -->
           <div class="pt-2">
-            <a href="#contact" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-lime text-black font-heading font-black text-base hover:bg-lime-hover shadow-neon-lime-btn border-2 border-black/10 transition-all duration-200 active:scale-95 group">
+            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-lime text-black font-heading font-black text-base hover:bg-lime-hover shadow-neon-lime-btn border-2 border-black/10 transition-all duration-200 active:scale-95 group">
               <span>Talk To Our Team</span>
               <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1.5 transition-transform"></i>
             </a>
           </div>
 
           <!-- Trust Badges Checkmarks -->
-          <div class="pt-6 border-t border-slate-200 flex flex-wrap items-center gap-6 text-xs sm:text-sm font-bold text-slate-700">
+          <div class="pt-6 border-t border-slate-200 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm font-bold text-slate-700">
             <div class="flex items-center gap-2">
               <span class="w-5 h-5 rounded-md bg-lime text-black flex items-center justify-center font-black text-xs shadow-xs border border-black/10">✓</span>
               <span>Secure & scalable</span>
@@ -216,7 +216,7 @@
               </div>
 
               <!-- Code Content with syntax highlighting -->
-              <div class="p-6 font-mono text-xs sm:text-[13px] leading-relaxed text-slate-800 select-none overflow-x-auto">
+              <div class="p-4 sm:p-6 font-mono text-[11px] sm:text-[13px] leading-relaxed text-slate-800 select-none overflow-x-auto">
                 <div class="flex">
                   <span class="w-7 text-slate-300 select-none">1</span>
                   <span class="text-slate-400 italic">// software that works for you</span>
@@ -257,8 +257,8 @@
 
             </div>
 
-            <!-- FLOATING CARD 1: 99.9% Uptime -->
-            <div class="absolute -top-6 -right-4 sm:-right-6 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 flex items-center gap-3 animate-float-1 z-20">
+            <!-- FLOATING CARD 1: 99.9% Uptime (Desktop / Tablet) -->
+            <div class="hidden sm:flex absolute -top-6 -right-6 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 items-center gap-3 animate-float-1 z-20">
               <div class="w-10 h-10 rounded-xl bg-lime text-black flex items-center justify-center border border-black/10 shadow-xs">
                 <i data-lucide="shield-check" class="w-5 h-5 text-black"></i>
               </div>
@@ -269,8 +269,8 @@
               </div>
             </div>
 
-            <!-- FLOATING CARD 2: 300+ Projects -->
-            <div class="absolute -bottom-6 -left-4 sm:-left-6 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 flex items-center gap-3 animate-float-2 z-20">
+            <!-- FLOATING CARD 2: 300+ Projects (Desktop / Tablet) -->
+            <div class="hidden sm:flex absolute -bottom-6 -left-6 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 items-center gap-3 animate-float-2 z-20">
               <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center font-bold">
                 <i data-lucide="trending-up" class="w-5 h-5"></i>
               </div>
@@ -280,14 +280,30 @@
               </div>
             </div>
 
-            <!-- FLOATING CARD 3: 24 Smart Experts -->
-            <div class="absolute top-1/2 -right-2 sm:-right-8 -translate-y-1/2 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 flex items-center gap-3 animate-float-3 z-20">
+            <!-- FLOATING CARD 3: 24 Smart Experts (Desktop / Tablet) -->
+            <div class="hidden sm:flex absolute top-1/2 -right-8 -translate-y-1/2 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 items-center gap-3 animate-float-3 z-20">
               <div class="w-10 h-10 rounded-xl bg-lime text-black flex items-center justify-center border border-black/10 shadow-xs font-bold">
                 <i data-lucide="users" class="w-5 h-5"></i>
               </div>
               <div class="text-left">
                 <div class="text-xs font-black text-slate-900">24</div>
                 <div class="text-[10px] font-mono text-slate-500 uppercase font-bold">In-house experts</div>
+              </div>
+            </div>
+
+            <!-- MOBILE METRIC STRIP (Clean, zero-overlap below code window on phones) -->
+            <div class="grid grid-cols-3 gap-2.5 mt-4 sm:hidden">
+              <div class="bg-white p-2.5 rounded-xl shadow-subtle-card border border-slate-200 text-center">
+                <div class="text-xs font-black text-slate-900">99.9%</div>
+                <div class="text-[9px] font-mono text-slate-500 uppercase font-bold">Uptime SLA</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl shadow-subtle-card border border-slate-200 text-center">
+                <div class="text-xs font-black text-slate-900">300+</div>
+                <div class="text-[9px] font-mono text-slate-500 uppercase font-bold">Projects</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl shadow-subtle-card border border-slate-200 text-center">
+                <div class="text-xs font-black text-slate-900">24</div>
+                <div class="text-[9px] font-mono text-slate-500 uppercase font-bold">Experts</div>
               </div>
             </div>
 
@@ -302,7 +318,7 @@
   <!-- ========================================================================= -->
   <!-- WHAT WE OFFER: END-TO-END SOFTWARE DEVELOPMENT (IMAGES 3, 4, 5, 6)        -->
   <!-- ========================================================================= -->
-  <section id="what-we-offer" class="py-24 bg-white border-b border-slate-200">
+  <section id="what-we-offer" class="py-16 sm:py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-3xl mx-auto mb-16">
@@ -627,7 +643,7 @@
   <!-- ========================================================================= -->
   <!-- THE HERITAGE: ISMAIL AL-JAZARI                                            -->
   <!-- ========================================================================= -->
-  <section id="heritage" class="py-24 bg-white border-b border-slate-200">
+  <section id="heritage" class="py-16 sm:py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -682,7 +698,7 @@
   <!-- ========================================================================= -->
   <!-- CONTACT & CONSULTATION ("TALK TO OUR TEAM")                               -->
   <!-- ========================================================================= -->
-  <section id="contact" class="py-24 bg-[#FAFCFA] relative">
+  <section id="contact" class="py-16 sm:py-24 bg-[#FAFCFA] relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -742,7 +758,7 @@
         </div>
 
         <div class="lg:col-span-7">
-          <form id="contact-form" onsubmit="handleFormSubmit(event)" class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-floating-card space-y-5">
+          <form id="contact-form" onsubmit="handleFormSubmit(event)" class="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-floating-card space-y-5">
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
@@ -863,11 +879,11 @@
         <span class="text-xs font-mono text-slate-400">| Make it smart</span>
       </div>
 
-      <div class="text-xs font-mono text-slate-400">
+      <div class="text-xs font-mono text-slate-400 text-center">
         &copy; 2026 Jazari Station. All rights reserved.
       </div>
 
-      <div class="flex items-center gap-6 text-slate-300 text-sm font-bold">
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-slate-300 text-sm font-bold">
         <a href="#hero" class="hover:text-lime transition-colors">Home</a>
         <a href="#what-we-offer" class="hover:text-lime transition-colors">Capabilities</a>
         <a href="#platforms" class="hover:text-lime transition-colors">Products</a>
@@ -891,6 +907,11 @@
     if (mobileBtn && mobileMenu) {
       mobileBtn.addEventListener('click', () => {
         mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
       });
     }
 
