@@ -258,7 +258,19 @@
 
             </div>
 
-            <!-- FLOATING CARD: 8 In-house Experts (Desktop / Tablet) -->
+            <!-- FLOATING CARD 1: 99.9% Uptime (Desktop / Tablet) -->
+            <div class="hidden md:flex absolute -top-6 -right-4 lg:-right-6 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 items-center gap-3 animate-float-1 z-20">
+              <div class="w-10 h-10 rounded-xl bg-lime text-black flex items-center justify-center border border-black/10 shadow-xs">
+                <i data-lucide="shield-check" class="w-5 h-5 text-black"></i>
+              </div>
+              <div class="text-left">
+                <div class="text-xs font-black text-slate-900">99.9%</div>
+                <div class="text-[10px] font-mono text-slate-500 uppercase font-bold">Uptime SLA</div>
+                <span class="inline-block px-1.5 py-0.5 rounded text-[8px] font-mono font-black bg-black text-lime uppercase mt-0.5">JAVASCRIPT</span>
+              </div>
+            </div>
+
+            <!-- FLOATING CARD 2: 8 In-house Experts (Desktop / Tablet) -->
             <div class="hidden md:flex absolute top-1/2 -right-4 lg:-right-8 -translate-y-1/2 bg-white p-3.5 rounded-xl shadow-floating-card border border-slate-200 items-center gap-3 animate-float-3 z-20">
               <div class="w-10 h-10 rounded-xl bg-lime text-black flex items-center justify-center border border-black/10 shadow-xs font-bold">
                 <i data-lucide="users" class="w-5 h-5"></i>
@@ -269,16 +281,15 @@
               </div>
             </div>
 
-            <!-- MOBILE METRIC BADGE (Clean below code window on phones) -->
-            <div class="mt-4 md:hidden flex justify-center">
-              <div class="bg-white px-4 py-2.5 rounded-xl shadow-subtle-card border border-slate-200 flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-lime text-black flex items-center justify-center border border-black/10 shadow-xs">
-                  <i data-lucide="users" class="w-4 h-4"></i>
-                </div>
-                <div class="text-left">
-                  <div class="text-xs font-black text-slate-900">8</div>
-                  <div class="text-[9px] font-mono text-slate-500 uppercase font-bold">In-house experts</div>
-                </div>
+            <!-- MOBILE METRIC STRIP (Clean, zero-overlap below code window on phones) -->
+            <div class="grid grid-cols-2 gap-2.5 mt-4 md:hidden">
+              <div class="bg-white p-2.5 rounded-xl shadow-subtle-card border border-slate-200 text-center">
+                <div class="text-xs font-black text-slate-900">99.9%</div>
+                <div class="text-[9px] font-mono text-slate-500 uppercase font-bold">Uptime SLA</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl shadow-subtle-card border border-slate-200 text-center">
+                <div class="text-xs font-black text-slate-900">8</div>
+                <div class="text-[9px] font-mono text-slate-500 uppercase font-bold">In-house experts</div>
               </div>
             </div>
 
